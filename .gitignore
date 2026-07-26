@@ -1,0 +1,19 @@
+# Node dependencies
+node_modules/
+dist/
+.env
+
+# SQLite local database and Prisma cache
+backend/prisma/dev.db
+backend/prisma/dev.db-journal
+.svelte-kit/
+.next/
+
+# IDE files
+.idea/
+.vscode/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?

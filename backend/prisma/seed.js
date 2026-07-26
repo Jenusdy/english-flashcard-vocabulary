@@ -1,0 +1,271 @@
+const { PrismaClient } = require('@prisma/client');
+const prisma = new PrismaClient();
+
+const vocabData = [
+  // --- IELTS Writing Task 1 (Describing Trends, Diagrams, Comparisons) ---
+  {
+    word: "Fluctuate",
+    meaning: "Berfluktuasi / Naik turun secara tidak teratur",
+    partOfSpeech: "Verb",
+    v1: "Fluctuate",
+    v2: "Fluctuated",
+    v3: "Fluctuated",
+    pronunciation: "/ˈflʌktʃueɪt/",
+    sentence: "The prices of consumer goods fluctuate wildly over the ten-year period.",
+    sentenceTranslation: "Harga barang-barang konsumen berfluktuasi secara liar selama periode sepuluh tahun.",
+    difficulty: "Medium",
+    category: "IELTS"
+  },
+  {
+    word: "Plummets",
+    meaning: "Anjlok / Turun tajam secara tiba-tiba",
+    partOfSpeech: "Verb",
+    v1: "Plummet",
+    v2: "Plummeted",
+    v3: "Plummeted",
+    pronunciation: "/ˈplʌmɪt/",
+    sentence: "The share value plummets to a record low in winter.",
+    sentenceTranslation: "Nilai saham anjlok ke rekor terendah di musim dingin.",
+    difficulty: "Medium",
+    category: "IELTS"
+  },
+  {
+    word: "Soar",
+    meaning: "Membubung tinggi / Naik sangat tajam",
+    partOfSpeech: "Verb",
+    v1: "Soar",
+    v2: "Soared",
+    v3: "Soared",
+    pronunciation: "/sɔːr/",
+    sentence: "Ticket sales soared dramatically after the summer promotion.",
+    sentenceTranslation: "Penjualan tiket membubung tinggi secara dramatis setelah promosi musim panas.",
+    difficulty: "Easy",
+    category: "IELTS"
+  },
+  {
+    word: "Steady",
+    meaning: "Stabil / Konstan / Mantap",
+    partOfSpeech: "Adjective",
+    pronunciation: "/ˈstedi/",
+    sentence: "There was a steady upward trend in the number of tourists.",
+    sentenceTranslation: "Terdapat tren kenaikan yang stabil pada jumlah wisatawan.",
+    difficulty: "Easy",
+    category: "IELTS"
+  },
+  {
+    word: "Level off",
+    meaning: "Mendatar / Stabil setelah naik atau turun",
+    partOfSpeech: "Verb",
+    v1: "Level off",
+    v2: "Leveled off",
+    v3: "Leveled off",
+    pronunciation: "/ˈlevl ɔːf/",
+    sentence: "The population figures are projected to level off by 2030.",
+    sentenceTranslation: "Angka populasi diproyeksikan akan mendatar pada tahun 2030.",
+    difficulty: "Medium",
+    category: "IELTS"
+  },
+  {
+    word: "Substantial",
+    meaning: "Besar / Signifikan",
+    partOfSpeech: "Adjective",
+    pronunciation: "/səbˈstænʃl/",
+    sentence: "A substantial amount of budget is allocated to research.",
+    sentenceTranslation: "Sejumlah besar anggaran dialokasikan untuk penelitian.",
+    difficulty: "Medium",
+    category: "IELTS"
+  },
+  {
+    word: "Plateaubed",
+    meaning: "Mencapai titik mendatar atau stabil",
+    partOfSpeech: "Verb",
+    v1: "Plateau",
+    v2: "Plateaued",
+    v3: "Plateaued",
+    pronunciation: "/ˈplætəʊ/",
+    sentence: "Inflation rate plateaued throughout the second half of the year.",
+    sentenceTranslation: "Tingkat inflasi mendatar sepanjang paruh kedua tahun tersebut.",
+    difficulty: "Medium",
+    category: "IELTS"
+  },
+  {
+    word: "Marginal",
+    meaning: "Sangat sedikit / Kecil",
+    partOfSpeech: "Adjective",
+    pronunciation: "/ˈmɑːrdʒɪnl/",
+    sentence: "The graph shows a marginal increase in unemployment rates.",
+    sentenceTranslation: "Grafik tersebut menunjukkan peningkatan yang sangat sedikit dalam tingkat pengangguran.",
+    difficulty: "Medium",
+    category: "IELTS"
+  },
+  {
+    word: "Respectively",
+    meaning: "Masing-masing",
+    partOfSpeech: "Adverb",
+    pronunciation: "/rɪˈspektɪvli/",
+    sentence: "Sweden and Denmark scored 12% and 15% respectively.",
+    sentenceTranslation: "Swedia dan Denmark masing-masing mencetak skor 12% dan 15%.",
+    difficulty: "Medium",
+    category: "IELTS"
+  },
+  {
+    word: "Predominant",
+    meaning: "Utama / Mendominasi",
+    partOfSpeech: "Adjective",
+    pronunciation: "/prɪˈdɒmɪnənt/",
+    sentence: "Coal remained the predominant energy source during the period.",
+    sentenceTranslation: "Batu bara tetap menjadi sumber energi utama selama periode tersebut.",
+    difficulty: "Hard",
+    category: "IELTS"
+  },
+
+  // --- IELTS Writing Task 2 (Opinion, Discussion, Solutions Essays) ---
+  {
+    word: "Detrimental",
+    meaning: "Merugikan / Merusak",
+    partOfSpeech: "Adjective",
+    pronunciation: "/ˌdetrɪˈmentl/",
+    sentence: "Excessive screen time has a detrimental impact on child development.",
+    sentenceTranslation: "Waktu layar yang berlebihan memiliki dampak merugikan pada perkembangan anak.",
+    difficulty: "Hard",
+    category: "IELTS"
+  },
+  {
+    word: "Ameliorate",
+    meaning: "Memperbaiki / Meningkatkan kondisi",
+    partOfSpeech: "Verb",
+    v1: "Ameliorate",
+    v2: "Ameliorated",
+    v3: "Ameliorated",
+    pronunciation: "/əˈmiːliəreɪt/",
+    sentence: "Government policies should aim to ameliorate poor living conditions.",
+    sentenceTranslation: "Kebijakan pemerintah harus bertujuan untuk memperbaiki kondisi hidup yang buruk.",
+    difficulty: "Hard",
+    category: "IELTS"
+  },
+  {
+    word: "Advocate",
+    meaning: "Mendukung / Menganjurkan",
+    partOfSpeech: "Verb",
+    v1: "Advocate",
+    v2: "Advocated",
+    v3: "Advocated",
+    pronunciation: "/ˈædvəkeɪt/",
+    sentence: "Many psychologists advocate for shorter working hours.",
+    sentenceTranslation: "Banyak psikolog mendukung jam kerja yang lebih pendek.",
+    difficulty: "Medium",
+    category: "IELTS"
+  },
+  {
+    word: "Exacerbate",
+    meaning: "Memperburuk (masalah/penyakit)",
+    partOfSpeech: "Verb",
+    v1: "Exacerbate",
+    v2: "Exacerbated",
+    v3: "Exacerbated",
+    pronunciation: "/ɪɡˈzæsərbeɪt/",
+    sentence: "Global warming will exacerbate the frequency of natural disasters.",
+    sentenceTranslation: "Pemanasan global akan memperburuk frekuensi bencana alam.",
+    difficulty: "Hard",
+    category: "IELTS"
+  },
+  {
+    word: "Feasible",
+    meaning: "Layak / Mungkin dilakukan",
+    partOfSpeech: "Adjective",
+    pronunciation: "/ˈfiːzəbl/",
+    sentence: "It is feasible to transition entirely to renewable energy.",
+    sentenceTranslation: "Sangat mungkin dilakukan transisi sepenuhnya ke energi terbarukan.",
+    difficulty: "Medium",
+    category: "IELTS"
+  },
+  {
+    word: "Pivotal",
+    meaning: "Sangat penting / Kunci utama",
+    partOfSpeech: "Adjective",
+    pronunciation: "/ˈpɪvətl/",
+    sentence: "Education plays a pivotal role in reducing poverty rates.",
+    sentenceTranslation: "Pendidikan memainkan peran yang sangat penting dalam mengurangi tingkat kemiskinan.",
+    difficulty: "Hard",
+    category: "IELTS"
+  },
+  {
+    word: "Ubiquitous",
+    meaning: "Ada di mana-mana",
+    partOfSpeech: "Adjective",
+    pronunciation: "/juːˈbɪkwɪtəs/",
+    sentence: "Smartphones have become ubiquitous in modern society.",
+    sentenceTranslation: "Ponsel pintar telah menjadi ada di mana-mana di masyarakat modern.",
+    difficulty: "Hard",
+    category: "IELTS"
+  },
+  {
+    word: "Mitigate",
+    meaning: "Meringankan / Mengurangi dampak negatif",
+    partOfSpeech: "Verb",
+    v1: "Mitigate",
+    v2: "Mitigated",
+    v3: "Mitigated",
+    pronunciation: "/ˈmɪtɪɡeɪt/",
+    sentence: "Measures must be implemented to mitigate traffic congestion.",
+    sentenceTranslation: "Tindakan harus diterapkan untuk mengurangi kemacetan lalu lintas.",
+    difficulty: "Hard",
+    category: "IELTS"
+  },
+  {
+    word: "Inherent",
+    meaning: "Melekat / Inheren",
+    partOfSpeech: "Adjective",
+    pronunciation: "/ɪnˈhɪərənt/",
+    sentence: "There are inherent dangers in introducing autonomous cars.",
+    sentenceTranslation: "Ada bahaya yang melekat dalam memperkenalkan mobil otonom.",
+    difficulty: "Hard",
+    category: "IELTS"
+  },
+  {
+    word: "Paradigm",
+    meaning: "Paradigma / Pola / Model berpikir",
+    partOfSpeech: "Noun",
+    pronunciation: "/ˈpærədaɪm/",
+    sentence: "Remote work represents a paradigm shift in career structures.",
+    sentenceTranslation: "Kerja jarak jauh mewakili pergeseran paradigma dalam struktur karier.",
+    difficulty: "Hard",
+    category: "IELTS"
+  }
+];
+
+
+async function main() {
+  console.log("Replacing database vocabularies with IELTS Writing vocabulary...");
+  
+  await prisma.vocabulary.deleteMany({});
+  await prisma.statistics.deleteMany({});
+
+  for (const item of vocabData) {
+    await prisma.vocabulary.create({
+      data: item
+    });
+  }
+
+  await prisma.statistics.create({
+    data: {
+      id: 1,
+      wordsLearned: 0,
+      correctAnswers: 0,
+      wrongAnswers: 0,
+      currentStreak: 0,
+      longestStreak: 0
+    }
+  });
+
+  console.log(`Database updated successfully with ${vocabData.length} IELTS Writing vocabularies!`);
+}
+
+main()
+  .catch((e) => {
+    console.error(e);
+    process.exit(1);
+  })
+  .finally(async () => {
+    await prisma.$disconnect();
+  });

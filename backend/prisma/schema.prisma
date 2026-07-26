@@ -1,0 +1,39 @@
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Vocabulary {
+  id                  Int      @id @default(autoincrement())
+  word                String
+  meaning             String
+  partOfSpeech        String   // e.g., Verb, Noun, Adjective
+  v1                  String?
+  v2                  String?
+  v3                  String?
+  pronunciation       String?
+  sentence            String?
+  sentenceTranslation String?
+  difficulty          String   // Easy, Medium, Hard
+  category            String   // Food, Travel, Daily Conversation, etc.
+  favorite            Boolean  @default(false)
+  mastered            Boolean  @default(false)
+  timesPracticed      Int      @default(0)
+  timesCorrect        Int      @default(0)
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+}
+
+model Statistics {
+  id             Int      @id @default(1)
+  wordsLearned   Int      @default(0)
+  correctAnswers Int      @default(0)
+  wrongAnswers   Int      @default(0)
+  currentStreak  Int      @default(0)
+  longestStreak  Int      @default(0)
+  updatedAt      DateTime @updatedAt
+}
