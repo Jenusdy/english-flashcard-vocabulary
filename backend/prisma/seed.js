@@ -337,6 +337,105 @@ const vocabData = [
     sentenceTranslation: "Batu bata dibakar di dalam tungku bersuhu tinggi untuk mengeraskannya.",
     difficulty: "Medium",
     category: "IELTS"
+  },
+  {
+    word: "Transport",
+    meaning: "Mengangkut / Memindahkan / Mentransportasikan",
+    partOfSpeech: "Verb",
+    v1: "Transport",
+    v2: "Transported",
+    v3: "Transported",
+    pronunciation: "/trænˈspɔːrt/",
+    sentence: "The raw materials are transported to the factory by trucks.",
+    sentenceTranslation: "Bahan mentah diangkut ke pabrik menggunakan truk.",
+    difficulty: "Easy",
+    category: "IELTS"
+  },
+  {
+    word: "Conveyor belt",
+    meaning: "Ban berjalan / Konveyor",
+    partOfSpeech: "Noun",
+    pronunciation: "/kənˈveɪər belt/",
+    sentence: "The packages move along the conveyor belt to the packaging department.",
+    sentenceTranslation: "Paket-paket bergerak di sepanjang ban berjalan menuju departemen pengemasan.",
+    difficulty: "Medium",
+    category: "IELTS"
+  },
+  {
+    word: "Hydraulic press",
+    meaning: "Mesin kempa hidrolik / Mesin penekan hidrolik",
+    partOfSpeech: "Noun",
+    pronunciation: "/haɪˈdrɔːlɪk pres/",
+    sentence: "The pieces of clay are shaped into plates using a hydraulic press.",
+    sentenceTranslation: "Potongan-potongan tanah liat dibentuk menjadi piring menggunakan mesin kempa hidrolik.",
+    difficulty: "Hard",
+    category: "IELTS"
+  },
+  {
+    word: "Flatten",
+    meaning: "Meratakan / Membuat menjadi rata atau pipih",
+    partOfSpeech: "Verb",
+    v1: "Flatten",
+    v2: "Flattened",
+    v3: "Flattened",
+    pronunciation: "/ˈflætn/",
+    sentence: "The heavy roller is used to flatten the road surface.",
+    sentenceTranslation: "Penggilas berat digunakan untuk meratakan permukaan jalan.",
+    difficulty: "Easy",
+    category: "IELTS"
+  },
+  {
+    word: "Illustrate",
+    meaning: "Mengilustrasikan / Menjelaskan (biasanya dengan gambar atau grafik)",
+    partOfSpeech: "Verb",
+    v1: "Illustrate",
+    v2: "Illustrated",
+    v3: "Illustrated",
+    pronunciation: "/ˈɪləstreɪt/",
+    sentence: "The graph illustrates the changes in population over the last decade.",
+    sentenceTranslation: "Grafik tersebut mengilustrasikan perubahan populasi selama dekade terakhir.",
+    difficulty: "Medium",
+    category: "IELTS"
+  },
+  {
+    word: "Consequence",
+    meaning: "Konsekuensi / Akibat / Dampak",
+    partOfSpeech: "Noun",
+    pronunciation: "/ˈkɒnsɪkwəns/",
+    sentence: "The rise in global temperature is a direct consequence of greenhouse gas emissions.",
+    sentenceTranslation: "Kenaikan suhu global adalah konsekuensi langsung dari emisi gas rumah kaca.",
+    difficulty: "Medium",
+    category: "IELTS"
+  },
+  {
+    word: "Precipitation",
+    meaning: "Presipitasi / Curah hujan",
+    partOfSpeech: "Noun",
+    pronunciation: "/prɪˌsɪpɪˈteɪʃn/",
+    sentence: "The weather forecast predicts a high level of precipitation tomorrow.",
+    sentenceTranslation: "Prakiraan cuaca memprediksi tingkat presipitasi yang tinggi besok.",
+    difficulty: "Hard",
+    category: "IELTS"
+  },
+  {
+    word: "Rural",
+    meaning: "Pedesaan / Daerah pedalaman",
+    partOfSpeech: "Adjective",
+    pronunciation: "/ˈrʊərəl/",
+    sentence: "Many people choose to move from urban areas to rural areas for a quieter life.",
+    sentenceTranslation: "Banyak orang memilih pindah dari daerah perkotaan ke daerah pedesaan untuk kehidupan yang lebih tenang.",
+    difficulty: "Medium",
+    category: "IELTS"
+  },
+  {
+    word: "Urban",
+    meaning: "Perkotaan / Urban",
+    partOfSpeech: "Adjective",
+    pronunciation: "/ˈɜːrbən/",
+    sentence: "The city plan aims to increase green spaces in urban areas.",
+    sentenceTranslation: "Rencana kota bertujuan untuk meningkatkan ruang hijau di daerah perkotaan.",
+    difficulty: "Easy",
+    category: "IELTS"
   }
 ];
 
