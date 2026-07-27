@@ -231,6 +231,112 @@ const vocabData = [
     sentenceTranslation: "Kerja jarak jauh mewakili pergeseran paradigma dalam struktur karier.",
     difficulty: "Hard",
     category: "IELTS"
+  },
+
+  // --- IELTS Writing Task 1 (Process Diagram Vocabularies) ---
+  {
+    word: "Manufacture",
+    meaning: "Membuat / Memproduksi (dalam skala besar)",
+    partOfSpeech: "Verb",
+    v1: "Manufacture",
+    v2: "Manufactured",
+    v3: "Manufactured",
+    pronunciation: "/ˌmænjuˈfæktʃər/",
+    sentence: "The factory uses advanced machinery to manufacture plastic bottles.",
+    sentenceTranslation: "Pabrik tersebut menggunakan mesin canggih untuk memproduksi botol plastik.",
+    difficulty: "Easy",
+    category: "IELTS"
+  },
+  {
+    word: "Extract",
+    meaning: "Mengekstrak / Mengambil / Mengeluarkan",
+    partOfSpeech: "Verb",
+    v1: "Extract",
+    v2: "Extracted",
+    v3: "Extracted",
+    pronunciation: "/ɪkˈstrækt/",
+    sentence: "Coal is extracted from deep underground mines.",
+    sentenceTranslation: "Batu bara diekstrak dari tambang bawah tanah yang dalam.",
+    difficulty: "Medium",
+    category: "IELTS"
+  },
+  {
+    word: "Mix",
+    meaning: "Mencampur / Mencampurkan",
+    partOfSpeech: "Verb",
+    v1: "Mix",
+    v2: "Mixed",
+    v3: "Mixed",
+    pronunciation: "/mɪks/",
+    sentence: "The cement is mixed with sand and water to create concrete.",
+    sentenceTranslation: "Semen dicampur dengan pasir dan air untuk membuat beton.",
+    difficulty: "Easy",
+    category: "IELTS"
+  },
+  {
+    word: "Cut",
+    meaning: "Memotong",
+    partOfSpeech: "Verb",
+    v1: "Cut",
+    v2: "Cut",
+    v3: "Cut",
+    pronunciation: "/kʌt/",
+    sentence: "The clay is cut into rectangular blocks by a wire cutter.",
+    sentenceTranslation: "Tanah liat dipotong menjadi balok-balok persegi panjang menggunakan pemotong kawat.",
+    difficulty: "Easy",
+    category: "IELTS"
+  },
+  {
+    word: "Mould",
+    meaning: "Mencetak / Membentuk",
+    partOfSpeech: "Verb",
+    v1: "Mould",
+    v2: "Moulded",
+    v3: "Moulded",
+    pronunciation: "/məʊld/",
+    sentence: "The molten plastic is moulded into the shape of a bottle.",
+    sentenceTranslation: "Plastik cair dicetak menjadi bentuk botol.",
+    difficulty: "Medium",
+    category: "IELTS"
+  },
+  {
+    word: "Press",
+    meaning: "Menekan / Mengepres",
+    partOfSpeech: "Verb",
+    v1: "Press",
+    v2: "Pressed",
+    v3: "Pressed",
+    pronunciation: "/pres/",
+    sentence: "The metal sheets are pressed together under high pressure.",
+    sentenceTranslation: "Lembaran-lembaran logam ditekan bersama di bawah tekanan tinggi.",
+    difficulty: "Easy",
+    category: "IELTS"
+  },
+  {
+    word: "Glaze",
+    meaning: "Melapisi kaca / Memberi lapisan mengkilap",
+    partOfSpeech: "Verb",
+    v1: "Glaze",
+    v2: "Glazed",
+    v3: "Glazed",
+    pronunciation: "/ɡleɪz/",
+    sentence: "The clay pots are glazed before being placed in the kiln.",
+    sentenceTranslation: "Pot-pot tanah liat dilapisi glasir sebelum dimasukkan ke dalam kiln/tungku.",
+    difficulty: "Hard",
+    category: "IELTS"
+  },
+  {
+    word: "Fire",
+    meaning: "Membakar (keramik/tanah liat di tungku)",
+    partOfSpeech: "Verb",
+    v1: "Fire",
+    v2: "Fired",
+    v3: "Fired",
+    pronunciation: "/ˈfaɪər/",
+    sentence: "The bricks are fired in a high-temperature kiln to harden them.",
+    sentenceTranslation: "Batu bata dibakar di dalam tungku bersuhu tinggi untuk mengeraskannya.",
+    difficulty: "Medium",
+    category: "IELTS"
   }
 ];
 
