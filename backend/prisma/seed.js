@@ -459,6 +459,128 @@ const vocabData = [
     sentenceTranslation: "Perusahaan mengalami pertumbuhan penjualan yang belum pernah terjadi sebelumnya tahun lalu.",
     difficulty: "Hard",
     category: "IELTS"
+  },
+  {
+    word: "Inundating",
+    meaning: "Membanjiri / Melimpahi",
+    partOfSpeech: "Verb",
+    v1: "Inundate",
+    v2: "Inundated",
+    v3: "Inundated",
+    pronunciation: "/ˈɪnʌndeɪtɪŋ/",
+    sentence: "The media is inundating the public with reports of the incident.",
+    sentenceTranslation: "Media membanjiri publik dengan laporan tentang insiden tersebut.",
+    difficulty: "Hard",
+    category: "IELTS"
+  },
+  {
+    word: "Depiction",
+    meaning: "Penggambaran / Deskripsi",
+    partOfSpeech: "Noun",
+    pronunciation: "/dɪˈpɪkʃn/",
+    sentence: "The novel offers a realistic depiction of life in the 19th century.",
+    sentenceTranslation: "Novel tersebut menawarkan penggambaran realistis tentang kehidupan di abad ke-19.",
+    difficulty: "Medium",
+    category: "IELTS"
+  },
+  {
+    word: "Blatantly",
+    meaning: "Secara terang-terangan / Secara mencolok",
+    partOfSpeech: "Adverb",
+    pronunciation: "/ˈbleɪtəntli/",
+    sentence: "The company blatantly ignored the safety regulations.",
+    sentenceTranslation: "Perusahaan tersebut secara terang-terangan mengabaikan peraturan keselamatan.",
+    difficulty: "Hard",
+    category: "IELTS"
+  },
+  {
+    word: "Residents",
+    meaning: "Penduduk / Warga",
+    partOfSpeech: "Noun",
+    pronunciation: "/ˈrezɪdənts/",
+    sentence: "Local residents are protesting against the construction of the new highway.",
+    sentenceTranslation: "Penduduk setempat memprotes pembangunan jalan tol baru.",
+    difficulty: "Easy",
+    category: "IELTS"
+  },
+  {
+    word: "Capitalise",
+    meaning: "Memanfaatkan / Mengambil keuntungan dari situasi",
+    partOfSpeech: "Verb",
+    v1: "Capitalise",
+    v2: "Capitalised",
+    v3: "Capitalised",
+    pronunciation: "/ˈkæpɪtəlaɪz/",
+    sentence: "We must capitalise on this opportunity to expand our market share.",
+    sentenceTranslation: "Kita harus memanfaatkan kesempatan ini untuk memperluas pangsa pasar kita.",
+    difficulty: "Medium",
+    category: "IELTS"
+  },
+  {
+    word: "Exaggerated",
+    meaning: "Berlebihan / Dilebih-lebihkan",
+    partOfSpeech: "Adjective",
+    pronunciation: "/ɪɡˈzædʒəreɪtɪd/",
+    sentence: "The media reports about the storm were highly exaggerated.",
+    sentenceTranslation: "Laporan media tentang badai tersebut sangat dilebih-lebihkan.",
+    difficulty: "Medium",
+    category: "IELTS"
+  },
+  {
+    word: "Garner",
+    meaning: "Mengumpulkan / Memperoleh (dukungan/informasi)",
+    partOfSpeech: "Verb",
+    v1: "Garner",
+    v2: "Garnered",
+    v3: "Garnered",
+    pronunciation: "/ˈɡɑːrnər/",
+    sentence: "The proposal failed to garner enough support from the committee.",
+    sentenceTranslation: "Proposal tersebut gagal memperoleh cukup dukungan dari komite.",
+    difficulty: "Hard",
+    category: "IELTS"
+  },
+  {
+    word: "Fabricating",
+    meaning: "Membuat-buat / Merekayasa (kebohongan/dokumen)",
+    partOfSpeech: "Verb",
+    v1: "Fabricate",
+    v2: "Fabricated",
+    v3: "Fabricated",
+    pronunciation: "/ˈfæbrɪkeɪtɪŋ/",
+    sentence: "He was accused of fabricating evidence to win the lawsuit.",
+    sentenceTranslation: "Dia dituduh merekayasa barang bukti untuk memenangkan gugatan.",
+    difficulty: "Hard",
+    category: "IELTS"
+  },
+  {
+    word: "Bogus",
+    meaning: "Palsu / Rekayasa",
+    partOfSpeech: "Adjective",
+    pronunciation: "/ˈbəʊɡəs/",
+    sentence: "The police arrested the man for using a bogus passport.",
+    sentenceTranslation: "Polisi menangkap pria tersebut karena menggunakan paspor palsu.",
+    difficulty: "Hard",
+    category: "IELTS"
+  },
+  {
+    word: "Looming",
+    meaning: "Mengancam / Mendekat (biasanya masalah/peristiwa buruk)",
+    partOfSpeech: "Adjective",
+    pronunciation: "/ˈluːmɪŋ/",
+    sentence: "The government faces a looming economic crisis.",
+    sentenceTranslation: "Pemerintah menghadapi krisis ekonomi yang mengancam.",
+    difficulty: "Hard",
+    category: "IELTS"
+  },
+  {
+    word: "Sophisticated",
+    meaning: "Canggih / Sangat kompleks",
+    partOfSpeech: "Adjective",
+    pronunciation: "/səˈfɪstɪkeɪtɪd/",
+    sentence: "The security system uses highly sophisticated facial recognition software.",
+    sentenceTranslation: "Sistem keamanan menggunakan perangkat lunak pengenalan wajah yang sangat canggih.",
+    difficulty: "Medium",
+    category: "IELTS"
   }
 ];
 
