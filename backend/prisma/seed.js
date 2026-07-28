@@ -436,8 +436,32 @@ const vocabData = [
     sentenceTranslation: "Rencana kota bertujuan untuk meningkatkan ruang hijau di daerah perkotaan.",
     difficulty: "Easy",
     category: "IELTS"
+  },
+  {
+    word: "Swelled",
+    meaning: "Membengkak / Bertambah besar",
+    partOfSpeech: "Verb",
+    v1: "Swell",
+    v2: "Swelled",
+    v3: "Swelled / Swollen",
+    pronunciation: "/sweld/",
+    sentence: "The number of visitors swelled to a record high in August.",
+    sentenceTranslation: "Jumlah pengunjung membengkak ke rekor tertinggi di bulan Agustus.",
+    difficulty: "Medium",
+    category: "IELTS"
+  },
+  {
+    word: "Unprecedented",
+    meaning: "Belum pernah terjadi sebelumnya",
+    partOfSpeech: "Adjective",
+    pronunciation: "/ʌnˈpresɪdentɪd/",
+    sentence: "The company experienced an unprecedented growth in sales last year.",
+    sentenceTranslation: "Perusahaan mengalami pertumbuhan penjualan yang belum pernah terjadi sebelumnya tahun lalu.",
+    difficulty: "Hard",
+    category: "IELTS"
   }
 ];
+
 
 
 async function main() {

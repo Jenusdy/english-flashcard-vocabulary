@@ -246,7 +246,7 @@ const categories = ["Daily Conversation", "Food", "Travel", "Business", "Technol
 const modes = [
   { name: 'Mixed', value: 'all' },
   { name: 'Multiple Choice', value: 'multiple_choice' },
-  { name: 'Write Meaning', value: 'type' }
+  { name: 'Type Word', value: 'type' }
 ];
 
 const openPracticeMode = (modeType) => {

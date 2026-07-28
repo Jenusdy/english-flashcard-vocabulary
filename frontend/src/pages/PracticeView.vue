@@ -22,7 +22,7 @@
     </div>
 
     <!-- Active Practice Arena -->
-    <div v-else-if="currentWord" class="space-y-6">
+    <div v-else-if="currentWord && !isFinished" class="space-y-6">
       <!-- Session Header Progress -->
       <div class="flex items-center justify-between space-x-4">
         <!-- Close Practice -->
@@ -47,25 +47,42 @@
       <div class="card-duo space-y-8 min-h-[250px] flex flex-col justify-between">
         
         <!-- Word display area -->
-        <div class="text-center space-y-3 py-6">
+        <div class="text-center space-y-4 py-6">
           <span class="inline-block bg-slate-100 dark:bg-slate-700 px-3 py-1 rounded-full text-xs font-extrabold text-slate-500 uppercase tracking-widest">
             {{ currentWord.partOfSpeech }}
           </span>
 
-          <div class="flex items-center justify-center space-x-3">
-            <h2 class="text-4xl md:text-5xl font-extrabold tracking-tight">{{ currentWord.word }}</h2>
-            <button 
-              @click="vocabStore.speakWord(currentWord.word)"
-              class="p-2 rounded-full bg-emerald-50 dark:bg-slate-700 hover:bg-emerald-100 text-brand transition-colors"
-              title="Listen Pronunciation"
-            >
-              <SpeakerWaveIcon class="w-5 h-5" />
-            </button>
+          <!-- Before checking: show Meaning and Masked Sentence -->
+          <div v-if="!checked" class="space-y-4">
+            <h2 class="text-3xl md:text-4xl font-extrabold tracking-tight text-brand">
+              {{ currentWord.meaning }}
+            </h2>
+            <p v-if="currentWord.sentence" class="text-lg md:text-xl font-semibold text-slate-700 dark:text-slate-300 italic px-4">
+              "{{ maskedSentence }}"
+            </p>
           </div>
 
-          <p v-if="currentWord.pronunciation" class="text-slate-400 font-mono text-sm">
-            {{ currentWord.pronunciation }}
-          </p>
+          <!-- After checking: reveal the English Word, Pronunciation, and full Sentence -->
+          <div v-else class="space-y-4">
+            <div class="flex items-center justify-center space-x-3">
+              <h2 class="text-4xl md:text-5xl font-extrabold tracking-tight text-emerald-600 dark:text-emerald-400">
+                {{ currentWord.word }}
+              </h2>
+              <button 
+                @click="vocabStore.speakWord(currentWord.word)"
+                class="p-2 rounded-full bg-emerald-50 dark:bg-slate-700 hover:bg-emerald-100 text-brand transition-colors"
+                title="Listen Pronunciation"
+              >
+                <SpeakerWaveIcon class="w-5 h-5" />
+              </button>
+            </div>
+            <p v-if="currentWord.pronunciation" class="text-slate-400 font-mono text-sm">
+              {{ currentWord.pronunciation }}
+            </p>
+            <div class="text-slate-500 dark:text-slate-400 text-sm">
+              Meaning: <span class="font-bold text-slate-700 dark:text-slate-200">{{ currentWord.meaning }}</span>
+            </div>
+          </div>
         </div>
 
         <!-- Mode-Specific Interaction Fields -->
@@ -76,7 +93,7 @@
               <input 
                 v-model="typedAnswer"
                 type="text"
-                placeholder="Type Indonesian translation..."
+                placeholder="Type English word..."
                 class="w-full bg-slate-50 dark:bg-slate-700/60 border-2 border-slate-200 dark:border-slate-700 rounded-2xl px-5 py-4 font-bold text-lg focus:outline-none focus:border-brand"
                 @keyup.enter="handleCheck"
                 :disabled="checked"
@@ -136,7 +153,7 @@
             <p v-else-if="isCorrect" class="font-extrabold text-lg text-emerald-800 dark:text-emerald-300">Fantastic! Correct Answer.</p>
             <div v-else class="space-y-0.5">
               <p class="font-extrabold text-lg text-red-800 dark:text-red-300">Incorrect</p>
-              <p class="text-xs text-red-700 dark:text-red-300/80">Correct meaning: <span class="font-bold text-sm underline">{{ currentWord.meaning }}</span></p>
+              <p class="text-xs text-red-700 dark:text-red-300/80">Correct word: <span class="font-bold text-sm underline">{{ currentWord.word }}</span></p>
             </div>
           </div>
         </div>
@@ -172,19 +189,59 @@
       </div>
 
     </div>
+
+    <!-- Session Recap State -->
+    <div v-else-if="isFinished" class="card-duo text-center py-12 space-y-8 animate-pop-in">
+      <div class="mx-auto w-20 h-20 bg-emerald-50 dark:bg-emerald-950/40 rounded-full flex items-center justify-center text-emerald-500 border border-emerald-100 dark:border-emerald-900/40">
+        <TrophyIcon class="w-10 h-10" />
+      </div>
+      
+      <div class="space-y-2">
+        <h3 class="text-3xl font-extrabold tracking-tight">Practice Complete!</h3>
+        <p class="text-slate-500 max-w-sm mx-auto text-sm">
+          Great job completing your practice session. Here's how you performed:
+        </p>
+      </div>
+
+      <div class="grid grid-cols-3 gap-4 max-w-md mx-auto bg-slate-50 dark:bg-slate-900/40 p-5 rounded-2xl border border-slate-100 dark:border-slate-800">
+        <div>
+          <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Correct</span>
+          <p class="text-2xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-1">{{ sessionCorrect }}</p>
+        </div>
+        <div>
+          <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Incorrect</span>
+          <p class="text-2xl font-extrabold text-red-500 mt-1">{{ sessionTotal - sessionCorrect }}</p>
+        </div>
+        <div>
+          <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Accuracy</span>
+          <p class="text-2xl font-extrabold text-brand mt-1">
+            {{ sessionTotal > 0 ? Math.round((sessionCorrect / sessionTotal) * 100) : 0 }}%
+          </p>
+        </div>
+      </div>
+
+      <div class="flex justify-center space-x-3 pt-4">
+        <button @click="resetQueueAndGoHome" class="btn-duo-primary px-8">
+          Back to Home
+        </button>
+      </div>
+    </div>
   </div>
 </template>
 
 <script setup>
 import { ref, computed, nextTick, watch } from 'vue';
+import { useRouter } from 'vue-router';
 import { useVocabStore } from '../stores/vocabStore';
 import { 
   SparklesIcon, 
   XMarkIcon, 
   SpeakerWaveIcon, 
-  CheckIcon 
+  CheckIcon,
+  TrophyIcon
 } from '@heroicons/vue/24/outline';
 
+const router = useRouter();
 const vocabStore = useVocabStore();
 
 const typedAnswer = ref('');
@@ -193,8 +250,52 @@ const checked = ref(false);
 const isCorrect = ref(false);
 const typeInput = ref(null);
 
+// Session stats tracking
+const sessionCorrect = ref(0);
+const sessionTotal = ref(0);
+
 const currentWord = computed(() => {
   return vocabStore.practiceQueue[vocabStore.currentPracticeIndex] || null;
+});
+
+const isFinished = computed(() => {
+  return vocabStore.practiceQueue.length > 0 && vocabStore.currentPracticeIndex >= vocabStore.practiceQueue.length;
+});
+
+// Mask the target English word and its inflected forms in the sentence
+const maskedSentence = computed(() => {
+  if (!currentWord.value || !currentWord.value.sentence) return '';
+  let sentence = currentWord.value.sentence;
+  
+  // Collect the word itself and its forms v1, v2, v3
+  const wordsToReplace = new Set([
+    currentWord.value.word.toLowerCase(),
+    (currentWord.value.v1 || '').toLowerCase(),
+    (currentWord.value.v2 || '').toLowerCase(),
+    (currentWord.value.v3 || '').toLowerCase()
+  ].filter(Boolean));
+
+  for (const w of wordsToReplace) {
+    const regex = new RegExp(`\\b${w}\\b`, 'gi');
+    sentence = sentence.replace(regex, '____');
+  }
+
+  // Common suffix variations for safety
+  const wordBase = currentWord.value.word.toLowerCase();
+  const variations = [
+    wordBase,
+    wordBase + 's',
+    wordBase + 'es',
+    wordBase + 'ed',
+    wordBase + 'd',
+    wordBase + 'ing'
+  ];
+  for (const v of variations) {
+    const r = new RegExp(`\\b${v}\\b`, 'gi');
+    sentence = sentence.replace(r, '____');
+  }
+
+  return sentence;
 });
 
 // If the practice settings mode is 'all' we fallback dynamically to multiple_choice/type depending on difficulty or category
@@ -219,10 +320,10 @@ const getOptionClass = (opt) => {
   }
 
   // Answer Checked Visual Styles
-  if (opt === currentWord.value.meaning) {
+  if (opt.toLowerCase() === currentWord.value.word.toLowerCase()) {
     return 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-300';
   }
-  if (selectedChoice.value === opt && opt !== currentWord.value.meaning) {
+  if (selectedChoice.value === opt && opt.toLowerCase() !== currentWord.value.word.toLowerCase()) {
     return 'border-red-500 bg-red-50 dark:bg-red-950/40 text-red-600 dark:text-red-300';
   }
   return 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-400';
@@ -248,17 +349,12 @@ const handleCheck = () => {
     selectedChoice.value = '';
     
     vocabStore.currentPracticeIndex++;
-    
-    // Auto speak new word
-    if (currentWord.value) {
-      vocabStore.speakWord(currentWord.value.word);
-    }
     return;
   }
 
-  // Check correctness of current guess
+  // Check correctness of current guess against English word (or inflections)
   let userAns = '';
-  let correctAns = sanitizeInput(currentWord.value.meaning);
+  let correctAns = sanitizeInput(currentWord.value.word);
 
   if (resolvedMode.value === 'type') {
     userAns = sanitizeInput(typedAnswer.value);
@@ -266,26 +362,48 @@ const handleCheck = () => {
     userAns = sanitizeInput(selectedChoice.value);
   }
 
-  // Support matching multiple comma/slash meanings simply
-  const meaningsArray = correctAns.split(/[\/,]/).map(m => m.trim());
-  isCorrect.value = meaningsArray.includes(userAns) || userAns === correctAns;
+  const validAnswers = [
+    correctAns,
+    sanitizeInput(currentWord.value.v1 || ''),
+    sanitizeInput(currentWord.value.v2 || ''),
+    sanitizeInput(currentWord.value.v3 || '')
+  ].filter(Boolean);
+
+  isCorrect.value = validAnswers.includes(userAns);
 
   // Submit statistics record update to server
   vocabStore.submitAnswer(currentWord.value.id, isCorrect.value);
   checked.value = true;
+
+  // Track session stats
+  sessionTotal.value++;
+  if (isCorrect.value) {
+    sessionCorrect.value++;
+  }
+
+  // Speak the word after check to reinforce learning
+  vocabStore.speakWord(currentWord.value.word);
 };
 
 const handleSkip = () => {
   checked.value = true;
   isCorrect.value = false;
   vocabStore.submitAnswer(currentWord.value.id, false);
+  vocabStore.speakWord(currentWord.value.word);
+
+  // Track session stats
+  sessionTotal.value++;
 };
 
-// Auto speak on first load
+const resetQueueAndGoHome = () => {
+  vocabStore.practiceQueue = [];
+  vocabStore.currentPracticeIndex = 0;
+  router.push('/');
+};
+
+// Focus input on word change
 watch(currentWord, (newVal) => {
   if (newVal) {
-    vocabStore.speakWord(newVal.word);
-    // Focus typing input
     if (resolvedMode.value === 'type') {
       nextTick(() => {
         typeInput.value?.focus();

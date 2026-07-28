@@ -140,15 +140,15 @@ exports.getRandomPractice = async (req, res) => {
     const shuffled = list.sort(() => 0.5 - Math.random()).slice(0, limit);
 
     // If Multiple Choice mode, attach options
-    const allMeanings = list.map(v => v.meaning);
+    const allWords = list.map(v => v.word);
     const result = shuffled.map(item => {
       if (mode === 'multiple_choice' || true) {
-        // Collect 3 random wrong meanings + 1 correct meaning
-        const wrongOptions = allMeanings
-          .filter(m => m !== item.meaning)
+        // Collect 3 random wrong words + 1 correct word
+        const wrongOptions = allWords
+          .filter(w => w.toLowerCase() !== item.word.toLowerCase())
           .sort(() => 0.5 - Math.random())
           .slice(0, 3);
-        const options = [...wrongOptions, item.meaning].sort(() => 0.5 - Math.random());
+        const options = [...wrongOptions, item.word].sort(() => 0.5 - Math.random());
         return { ...item, options };
       }
       return item;
